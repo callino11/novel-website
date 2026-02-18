@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Echoes | Novel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #111;
+    --text-color: #fff;
+    --accent: #ff4d6d;
+}
+
+.light-mode {
+    --bg-color: #f5f5f5;
+    --text-color: #111;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s ease;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(45deg, #1e1e1e, #2b2b2b);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: var(--accent);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.hero {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.chapter {
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+    line-height: 1.8;
+}
+
+.chapter h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+button {
+    padding: 10px 20px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.comment-section {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1a1a1a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Midnight Echoes</h1>
+    <nav>
+        <a href="#chapter1">Chapter 1</a>
+        <a href="#comments">Comments</a>
+        <button onclick="toggleMode()">🌙 Toggle Mode</button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>A Dark Fantasy Web Novel</h2>
+    <p>Written by You</p>
+</section>
+
+<section class="chapter" id="chapter1">
+    <h2>Chapter 1: The Whispering Shadows</h2>
+    <p>
+        The wind howled through the abandoned streets as Luna stepped forward into the unknown.
+        The city had long forgotten the light, and only echoes remained.
+        But tonight… something was different.
+    </p>
+    <p>
+        A voice whispered her name from the darkness.
+        And she answered.
+    </p>
+</section>
+
+<section class="comment-section" id="comments">
+    <h2>Leave a Comment</h2>
+    <textarea id="commentInput" placeholder="Write your thoughts..."></textarea>
+    <button onclick="addComment()">Post Comment</button>
+    <div id="commentList"></div>
+</section>
+
+<footer>
+    © 2026 Midnight Echoes | Hosted on GitHub Pages
+</footer>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+}
+
+function addComment() {
+    const input = document.getElementById("commentInput");
+    const commentList = document.getElementById("commentList");
+
+    if (input.value.trim() !== "") {
+        const newComment = document.createElement("p");
+        newComment.textContent = input.value;
+        commentList.appendChild(newComment);
+        input.value = "";
+    }
+}
+</script>
+
+</body>
+</html>
