@@ -3,154 +3,331 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Midnight Echoes | Novel</title>
+
+<title>Midnight Echoes | Interactive Web Novel</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-:root {
-    --bg-color: #111;
-    --text-color: #fff;
-    --accent: #ff4d6d;
+
+:root{
+--bg:#0f0f1a;
+--text:#ffffff;
+--accent:#ff4d6d;
+--accent2:#7c5cff;
 }
 
-.light-mode {
-    --bg-color: #f5f5f5;
-    --text-color: #111;
+.light-mode{
+--bg:#f6f6f6;
+--text:#111;
 }
 
-body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: var(--bg-color);
-    color: var(--text-color);
-    transition: 0.3s ease;
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:0.3s;
+overflow-x:hidden;
 }
 
-header {
-    padding: 20px;
-    text-align: center;
-    background: linear-gradient(45deg, #1e1e1e, #2b2b2b);
+/* animated background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,#ff4d6d,#7c5cff,#00d4ff);
+opacity:0.15;
+z-index:-1;
+animation:gradientMove 10s infinite alternate;
 }
 
-h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
+@keyframes gradientMove{
+0%{filter:hue-rotate(0deg)}
+100%{filter:hue-rotate(180deg)}
 }
 
-nav {
-    margin-top: 10px;
+header{
+text-align:center;
+padding:30px;
+background:linear-gradient(45deg,#1e1e2f,#292946);
 }
 
-nav a {
-    color: var(--accent);
-    margin: 0 15px;
-    text-decoration: none;
-    font-weight: 500;
+h1{
+font-family:'Playfair Display',serif;
+font-size:3rem;
 }
 
-.hero {
-    padding: 50px 20px;
-    text-align: center;
+nav a{
+color:#ff8fab;
+margin:0 10px;
+text-decoration:none;
 }
 
-.chapter {
-    max-width: 800px;
-    margin: auto;
-    padding: 40px 20px;
-    line-height: 1.8;
+button{
+padding:8px 16px;
+border:none;
+border-radius:5px;
+background:var(--accent);
+color:white;
+cursor:pointer;
 }
 
-.chapter h2 {
-    font-family: 'Playfair Display', serif;
+/* hero */
+
+.hero{
+text-align:center;
+padding:50px 20px;
 }
 
-button {
-    padding: 10px 20px;
-    background: var(--accent);
-    border: none;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
+/* chapter */
+
+.chapter{
+max-width:800px;
+margin:auto;
+padding:40px 20px;
+line-height:1.8;
+font-size:1.05rem;
 }
 
-.comment-section {
-    max-width: 800px;
-    margin: 50px auto;
-    padding: 20px;
+.chapter h2{
+font-family:'Playfair Display',serif;
 }
 
-textarea {
-    width: 100%;
-    height: 80px;
-    padding: 10px;
-    margin-bottom: 10px;
+/* progress bar */
+
+#progressBar{
+position:fixed;
+top:0;
+left:0;
+height:5px;
+background:#ff4d6d;
+width:0%;
+z-index:999;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #1a1a1a;
+/* sidebar */
+
+.sidebar{
+position:fixed;
+left:0;
+top:120px;
+padding:10px;
 }
+
+.sidebar a{
+display:block;
+margin:5px 0;
+color:#fff;
+text-decoration:none;
+}
+
+/* comments */
+
+.comment-section{
+max-width:800px;
+margin:auto;
+padding:30px;
+}
+
+textarea{
+width:100%;
+height:90px;
+padding:10px;
+border-radius:5px;
+}
+
+.comment{
+background:#1f1f2e;
+padding:10px;
+border-radius:5px;
+margin-top:10px;
+}
+
+.light-mode .comment{
+background:#e2e2e2;
+}
+
+/* like button */
+
+.like{
+margin-top:10px;
+background:#ff4d6d;
+}
+
+/* footer */
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:40px;
+background:#1a1a1a;
+}
+
 </style>
 </head>
 
 <body>
 
+<div id="progressBar"></div>
+
 <header>
-    <h1>Midnight Echoes</h1>
-    <nav>
-        <a href="#chapter1">Chapter 1</a>
-        <a href="#comments">Comments</a>
-        <button onclick="toggleMode()">🌙 Toggle Mode</button>
-    </nav>
+
+<h1>Midnight Echoes</h1>
+
+<nav>
+<a href="#chapter1">Chapter 1</a>
+<a href="#comments">Comments</a>
+<button onclick="toggleMode()">🌙 Mode</button>
+<button onclick="toggleSound()">🎧 Sound</button>
+</nav>
+
 </header>
 
+<div class="sidebar">
+<b>Chapters</b>
+<a href="#chapter1">1</a>
+</div>
+
 <section class="hero">
-    <h2>A Dark Fantasy Web Novel</h2>
-    <p>Written by You</p>
+
+<h2>A Dark Fantasy Web Novel</h2>
+<p>Follow Luna through a world of whispers and shadows.</p>
+
 </section>
 
 <section class="chapter" id="chapter1">
-    <h2>Chapter 1: The Whispering Shadows</h2>
-    <p>
-        The wind howled through the abandoned streets as Luna stepped forward into the unknown.
-        The city had long forgotten the light, and only echoes remained.
-        But tonight… something was different.
-    </p>
-    <p>
-        A voice whispered her name from the darkness.
-        And she answered.
-    </p>
+
+<h2>Chapter 1: The Whispering Shadows</h2>
+
+<p>
+The wind howled through the abandoned streets as Luna stepped forward into the unknown.
+The city had long forgotten the light, and only echoes remained.
+</p>
+
+<p>
+But tonight something was different.
+A voice whispered her name from the darkness.
+</p>
+
+<p>
+And she answered.
+</p>
+
+<button class="like" onclick="likeChapter()">❤️ Like Chapter</button>
+<span id="likeCount">0</span>
+
 </section>
 
 <section class="comment-section" id="comments">
-    <h2>Leave a Comment</h2>
-    <textarea id="commentInput" placeholder="Write your thoughts..."></textarea>
-    <button onclick="addComment()">Post Comment</button>
-    <div id="commentList"></div>
+
+<h2>Comments</h2>
+
+<textarea id="commentInput" placeholder="Share your thoughts about the story..."></textarea>
+<br><br>
+<button onclick="addComment()">Post Comment</button>
+
+<div id="commentList"></div>
+
 </section>
 
 <footer>
-    © 2026 Midnight Echoes | Hosted on GitHub Pages
+
+<p>© 2026 Midnight Echoes | Interactive Web Novel</p>
+
 </footer>
 
+<audio id="bgSound" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b4a3e9c9e.mp3?filename=dark-ambient-11460.mp3">
+</audio>
+
 <script>
-function toggleMode() {
-    document.body.classList.toggle("light-mode");
+
+/* dark mode */
+
+function toggleMode(){
+document.body.classList.toggle("light-mode")
 }
 
-function addComment() {
-    const input = document.getElementById("commentInput");
-    const commentList = document.getElementById("commentList");
+/* reading progress bar */
 
-    if (input.value.trim() !== "") {
-        const newComment = document.createElement("p");
-        newComment.textContent = input.value;
-        commentList.appendChild(newComment);
-        input.value = "";
-    }
+window.onscroll=function(){
+
+let winScroll=document.body.scrollTop || document.documentElement.scrollTop
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight
+let scrolled=(winScroll/height)*100
+
+document.getElementById("progressBar").style.width=scrolled+"%"
+
 }
+
+/* comments with storage */
+
+function addComment(){
+
+const input=document.getElementById("commentInput")
+const list=document.getElementById("commentList")
+
+if(input.value.trim()!==""){
+
+let comment=document.createElement("div")
+comment.className="comment"
+comment.textContent=input.value
+
+list.appendChild(comment)
+
+saveComments()
+
+input.value=""
+
+}
+
+}
+
+function saveComments(){
+
+localStorage.setItem("comments",document.getElementById("commentList").innerHTML)
+
+}
+
+window.onload=function(){
+
+if(localStorage.getItem("comments")){
+document.getElementById("commentList").innerHTML=localStorage.getItem("comments")
+}
+
+}
+
+/* like counter */
+
+let likes=localStorage.getItem("likes") || 0
+document.getElementById("likeCount").innerText=likes
+
+function likeChapter(){
+
+likes++
+localStorage.setItem("likes",likes)
+
+document.getElementById("likeCount").innerText=likes
+
+}
+
+/* ambient sound */
+
+function toggleSound(){
+
+let audio=document.getElementById("bgSound")
+
+if(audio.paused){
+audio.play()
+}else{
+audio.pause()
+}
+
+}
+
 </script>
 
 </body>
